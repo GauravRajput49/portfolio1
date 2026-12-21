@@ -1,0 +1,52 @@
+.techbubbles {
+    margin-top: 3rem;
+}
+
+.techbubbles__title {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-color);
+    opacity: 0.5;
+    margin-bottom: 1.25rem;
+}
+
+.techbubbles__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem 0.75rem;
+    padding: 0.5rem 0;
+}
+
+.techbubble {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: default;
+    border: 1px solid color-mix(in srgb, var(--bubble-color) 40%, transparent);
+    background: color-mix(in srgb, var(--bubble-color) 12%, transparent);
+    color: var(--bubble-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform;
+}
+
+.techbubble:hover {
+    transform: translateY(-4px) scale(1.06) !important;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--bubble-color) 35%, transparent);
+}
+
+.techbubble--lg { font-size: 0.9rem; padding: 0.55rem 1.25rem; }
+.techbubble--md { font-size: 0.82rem; }
+.techbubble--sm { font-size: 0.75rem; padding: 0.35rem 0.85rem; }
+
+.techbubble__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bubble-color);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px var(--bubble-color);
+}

@@ -1,0 +1,66 @@
+.hero-orbs {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    animation: orbFloat linear infinite;
+}
+
+.orb-1 {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #6c6ce5, #a78bfa);
+    top: -80px;
+    right: -60px;
+    animation-duration: 12s;
+    animation-name: orbFloat1;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #f9d74c, #fb923c);
+    bottom: 5%;
+    left: 5%;
+    animation-duration: 16s;
+    animation-name: orbFloat2;
+    opacity: 0.35;
+}
+
+.orb-3 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, #f97c8b, #ec4899);
+    top: 40%;
+    right: 20%;
+    animation-duration: 10s;
+    animation-name: orbFloat3;
+    opacity: 0.3;
+}
+
+@keyframes orbFloat1 {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(-30px, 40px) scale(1.08); }
+    66%  { transform: translate(20px, -20px) scale(0.95); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes orbFloat2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(40px, -50px) scale(1.1); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes orbFloat3 {
+    0%   { transform: translate(0, 0) scale(1); }
+    40%  { transform: translate(-25px, 30px) scale(1.15); }
+    100% { transform: translate(0, 0) scale(1); }
+}

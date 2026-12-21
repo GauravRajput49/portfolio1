@@ -1,0 +1,98 @@
+.aurora {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.aurora__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    mix-blend-mode: screen;
+}
+
+[data-theme="light"] .aurora__blob {
+    mix-blend-mode: multiply;
+    filter: blur(110px);
+}
+
+/* Purple — top right */
+.aurora__blob--1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(108,108,229,0.35), transparent 70%);
+    top: -150px;
+    right: -100px;
+    animation: aurora1 18s ease-in-out infinite;
+}
+
+/* Teal — middle left */
+.aurora__blob--2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(14,165,233,0.2), transparent 70%);
+    top: 30%;
+    left: -100px;
+    animation: aurora2 22s ease-in-out infinite;
+}
+
+/* Pink — bottom center */
+.aurora__blob--3 {
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(249,124,139,0.2), transparent 70%);
+    bottom: 10%;
+    left: 30%;
+    animation: aurora3 16s ease-in-out infinite;
+}
+
+/* Gold — top left */
+.aurora__blob--4 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(249,215,76,0.15), transparent 70%);
+    top: 20%;
+    left: 20%;
+    animation: aurora4 25s ease-in-out infinite;
+}
+
+/* Violet — bottom right */
+.aurora__blob--5 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(167,139,250,0.2), transparent 70%);
+    bottom: 5%;
+    right: 5%;
+    animation: aurora5 20s ease-in-out infinite;
+}
+
+@keyframes aurora1 {
+    0%,100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(-60px, 80px) scale(1.1); }
+    66%      { transform: translate(40px, -40px) scale(0.9); }
+}
+
+@keyframes aurora2 {
+    0%,100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(80px, -60px) scale(1.15); }
+    66%      { transform: translate(-30px, 50px) scale(0.95); }
+}
+
+@keyframes aurora3 {
+    0%,100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(-70px, -80px) scale(1.1); }
+}
+
+@keyframes aurora4 {
+    0%,100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(50px, 70px) scale(0.9); }
+    66%      { transform: translate(-40px, -30px) scale(1.05); }
+}
+
+@keyframes aurora5 {
+    0%,100% { transform: translate(0, 0) scale(1); }
+    40%      { transform: translate(-50px, -60px) scale(1.12); }
+    80%      { transform: translate(30px, 40px) scale(0.92); }
+}

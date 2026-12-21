@@ -1,0 +1,187 @@
+.techkb__subtitle {
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    margin-top: -2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* ── 3D scene ── */
+.techkb__scene {
+    perspective: 1400px;
+    perspective-origin: 50% 40%;
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0 5rem;
+    overflow: visible;
+}
+
+/* ── Keyboard board ── */
+.techkb__keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transform: rotateX(28deg) rotateZ(-2deg);
+    transform-style: preserve-3d;
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+    padding: 24px 28px 32px;
+    background: rgba(10, 10, 20, 0.6);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+[data-theme="light"] .techkb__keyboard {
+    background: rgba(220, 218, 240, 0.8);
+    border-color: rgba(108,108,229,0.2);
+    box-shadow: 0 40px 80px rgba(108,108,229,0.2), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* ── Row ── */
+.techkb__row {
+    display: flex;
+    gap: 10px;
+}
+
+/* ── Key wrapper ── */
+.techkb__key {
+    position: relative;
+    width: 110px;
+    height: 90px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    user-select: none;
+}
+
+/* ── Key top face ── */
+.techkb__key-face {
+    position: absolute;
+    inset: 0;
+    background: var(--kc);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px 8px;
+    box-shadow:
+        0 8px 0 var(--ks),
+        0 12px 24px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.2),
+        inset 0 -1px 0 rgba(0,0,0,0.2);
+    transition: box-shadow 0.12s ease, transform 0.12s ease, filter 0.12s ease;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ── Key bottom edge (depth) ── */
+.techkb__key-side {
+    position: absolute;
+    bottom: -8px;
+    left: 3px;
+    right: 3px;
+    height: 8px;
+    background: var(--ks);
+    border-radius: 0 0 8px 8px;
+    transition: height 0.12s ease, bottom 0.12s ease;
+}
+
+/* ── Hover — glow and lift ── */
+.techkb__key:hover .techkb__key-face {
+    transform: translateY(-4px);
+    filter: brightness(1.35) saturate(1.2);
+    box-shadow:
+        0 12px 0 var(--ks),
+        0 20px 40px rgba(0,0,0,0.35),
+        0 0 24px rgba(255,255,255,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+.techkb__key:hover .techkb__key-side {
+    height: 12px;
+    bottom: -12px;
+}
+
+/* ── Press ── */
+.techkb__key:active .techkb__key-face {
+    transform: translateY(5px);
+    filter: brightness(0.9);
+    box-shadow: 0 2px 0 var(--ks), 0 4px 10px rgba(0,0,0,0.3);
+}
+.techkb__key:active .techkb__key-side {
+    height: 2px;
+    bottom: -2px;
+}
+
+/* ── Icon ── */
+.techkb__key-icon {
+    font-size: 2rem;
+    color: rgba(255,255,255,0.95);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    flex-shrink: 0;
+}
+
+/* ── Name label on key ── */
+.techkb__key-name {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+/* ── Floating tooltip ── */
+.techkb__key-tooltip {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: rgba(8, 8, 18, 0.95);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 5px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+}
+
+.techkb__key-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: rgba(255,255,255,0.12);
+}
+
+.techkb__key:hover .techkb__key-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ── Responsive ── */
+@media screen and (max-width: 900px) {
+    .techkb__key { width: 85px; height: 72px; }
+    .techkb__key-icon { font-size: 1.6rem; }
+    .techkb__key-name { font-size: 0.52rem; }
+}
+
+@media screen and (max-width: 680px) {
+    .techkb__key { width: 68px; height: 58px; }
+    .techkb__key-icon { font-size: 1.3rem; }
+    .techkb__key-name { display: none; }
+    .techkb__row { gap: 6px; margin-left: 0 !important; }
+    .techkb__keyboard { gap: 6px; padding: 14px 16px 20px; }
+}

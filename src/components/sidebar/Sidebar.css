@@ -1,0 +1,135 @@
+aside {
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: var(--body-color);
+  border-right: 1px solid var(--border-color);
+  padding: 2.5rem;
+  width: 110px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 11;
+  transition: 0.3s;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.nav__link {
+  font-size: 1.5rem;
+  color: var(--title-color);
+  font-weight: var(--font-bold);
+  transition: 0.3s;
+}
+
+.nav__link:hover {
+  color: hsl(43, 100%, 68%);
+}
+
+.nav__link {
+  position: relative;
+}
+
+.nav__tooltip {
+  position: absolute;
+  left: 130%;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: hsl(43, 100%, 68%);
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav__tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: hsl(43, 100%, 68%);
+}
+
+.nav__link:hover .nav__tooltip {
+  opacity: 1;
+}
+
+.footer__button {
+  background-color: transparent;
+}
+
+.copyright {
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  transform: rotate(-180deg);
+  writing-mode: vertical-rl;
+}
+
+.nav__toggle {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.875rem;
+  cursor: pointer;
+  height: 40px;
+  width: 40px;
+  background-color: var(--body-color);
+  border: 2px solid var(--border-color);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  transition: 0.3s;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+.nav__overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 10;
+  backdrop-filter: blur(2px);
+}
+
+.nav__overlay--visible {
+  display: block;
+}
+
+[data-theme="dark"] .nav__toggle {
+  border: 1px solid var(--title-color);
+}
+
+[data-theme="dark"] .nav__toggle > svg {
+  color: var(--title-color);
+}
+
+@media screen and (max-width: 1024px) {
+  .aside {
+    left: -110px;
+  }
+
+  .nav__toggle {
+    display: flex;  /* only visible on mobile */
+  }
+
+  .nav__toggle-open {
+    left: 140px;
+  }
+
+  .show-menu {
+    left: 0;
+  }
+}

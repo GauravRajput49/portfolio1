@@ -1,0 +1,11 @@
+version: "3.6"
+
+services:
+  gaurav-kumar-portfolio:
+    build:
+      context: $PWD/../..
+      dockerfile: $PWD/gaurav-kumar-portfolio/Dockerfile
+    volumes:
+      - ../../src:/app/src
+    ports:
+      - "3000:3000"
